@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Mate</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 128 128" fill="none">
+            <circle cx="64" cy="64" r="52" stroke="#ABDF75" stroke-width="5" stroke-dasharray="12 8" stroke-linecap="round" opacity="0.7"/>
+            <g transform="translate(4, -4)">
+              <path d="M30 88L40 94L84 50L74 40L30 84V88Z" fill="#FFFFFF" stroke="#2D5208" stroke-width="6" stroke-linejoin="round"/>
+              <path d="M33 85L39 91L63 67L57 61L33 85Z" fill="#ABDF75"/>
+              <path d="M68 34L90 56" stroke="#2D5208" stroke-width="10" stroke-linecap="round"/>
+              <path d="M68 34L90 56" stroke="#ABDF75" stroke-width="5" stroke-linecap="round"/>
+              <path d="M77 41L92 26C96.5 21.5 103.5 21.5 108 26C112.5 30.5 112.5 37.5 108 42L93 57L77 41Z" fill="#ABDF75" stroke="#2D5208" stroke-width="6" stroke-linejoin="round"/>
+              <path d="M30 88L22 98L34 92" fill="#FFFFFF" stroke="#2D5208" stroke-width="5" stroke-linejoin="round"/>
+            </g>
+            <path d="M22 103C22 103 14 111.5 14 116.5C14 120.9 17.6 124.5 22 124.5C26.4 124.5 30 120.9 30 116.5C30 111.5 22 103 22 103Z" fill="#ABDF75" stroke="#2D5208" stroke-width="5" stroke-linejoin="round"/>
+            <g transform="translate(70, 74)">
+              <rect x="0" y="0" width="48" height="36" rx="11" fill="#FFFFFF" stroke="#2D5208" stroke-width="5"/>
+              <text x="24" y="25" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="20" font-weight="800" fill="#2D5208">Aa</text>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Design Mate</h1>
+          <p class="brand-sub" id="active-domain">Ready to inspect</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="badge-local" title="All data processed & stored locally">LOCAL</span>
+      </div>
+    </header>
+
+    <nav class="tabs tabs-5" role="tablist" aria-label="Inspection tools">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="inspector">
+        Inspector
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="extractor">
+        Extractor
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="system">
+        System
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="palette">
+        Scale
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="library">
+        Library <span class="tab-count" id="library-count">0</span>
+      </button>
+    </nav>
+
+    <main class="panels">
+      <!-- UNIFIED INSPECTOR PANEL (COLOR + TYPOGRAPHY) -->
+      <section class="panel active" id="panel-inspector" role="tabpanel">
+        <div class="action-grid action-grid-3">
+          <button class="btn-hero" id="btn-eyedropper" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m2 22 1-1h3l9-9"/>
+              <path d="M3 21v-3l9-9"/>
+              <path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/>
+            </svg>
+            <span>Color</span>
+          </button>
+
+          <button class="btn-outline-hero" id="btn-toggle-inspector" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 7 4 4 20 4 20 7"/>
+              <line x1="9" y1="20" x2="15" y2="20"/>
+              <line x1="12" y1="4" x2="12" y2="20"/>
+            </svg>
+            <span id="inspector-btn-label">Type</span>
+          </button>
+
+          <button class="btn-outline-hero" id="btn-toggle-spacing" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 6H3M21 18H3M6 10v4M12 10v4M18 10v4"/>
+            </svg>
+            <span id="spacing-btn-label">Spacing</span>
+          </button>
+        </div>
+
+        <div class="notice-banner hidden" id="type-notice"></div>
+
+        <!-- COLOR BLOCK -->
+        <div class="card" id="active-color-card">
+          <div class="card-top-label">
+            <span class="section-label">Active Color</span>
+            <button class="link-action" id="btn-send-to-scale" type="button">Generate 5+5 Scale →</button>
+          </div>
+
+          <div class="swatch-banner" id="swatch-banner">
+            <div class="swatch-overlay">
+              <span class="swatch-hex-hero" id="swatch-hex-hero">#ABDF75</span>
+              <div class="contrast-pills">
+                <span class="contrast-pill" id="contrast-white">W 1.4:1</span>
+                <span class="contrast-pill" id="contrast-dark">D 12.8:1</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="color-formats">
+            <button class="format-row" type="button" data-copy-target="val-hex">
+              <span class="format-label">HEX</span>
+              <span class="format-value" id="val-hex">#ABDF75</span>
+              <span class="format-action">Copy</span>
+            </button>
+            <button class="format-row" type="button" data-copy-target="val-rgb">
+              <span class="format-label">RGB</span>
+              <span class="format-value" id="val-rgb">rgb(171, 223, 117)</span>
+              <span class="format-action">Copy</span>
+            </button>
+            <button class="format-row" type="button" data-copy-target="val-hsl">
+              <span class="format-label">HSL</span>
+              <span class="format-value" id="val-hsl">hsl(89, 63%, 67%)</span>
+              <span class="format-action">Copy</span>
+            </button>
+          </div>
+
+          <div class="save-row">
+            <input type="text" class="input-token-name" id="color-name-input" placeholder="Color name (optional, e.g. brand-lime)" maxlength="32">
+            <button class="btn-secondary" id="btn-save-color" type="button">Save Color</button>
+          </div>
+
+          <div class="recent-swatches" id="recent-swatches"></div>
+        </div>
+
+        <!-- TYPOGRAPHY + ELEMENT COLOR BLOCK -->
+        <div class="card" id="type-card">
+          <div class="card-top-label">
+            <span class="section-label">Typography &amp; Element Color</span>
+            <span class="tag-pill hidden" id="type-tag">H1</span>
+          </div>
+
+          <div class="type-empty" id="type-empty">
+            <p class="empty-desc">Click <strong>Inspect Type</strong>, hover any text on the live webpage, and click to capture its typography &amp; color together.</p>
+          </div>
+
+          <div class="type-details hidden" id="type-details">
+            <div class="type-header">
+              <div class="type-font-name" id="type-primary-font">Inter</div>
+              <div class="type-font-stack" id="type-font-stack">Inter, sans-serif</div>
+            </div>
+
+            <div class="type-grid">
+              <div class="spec-box">
+                <span class="spec-label">Size</span>
+                <span class="spec-val" id="type-size">16px</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-label">Weight</span>
+                <span class="spec-val" id="type-weight">400</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-label">Line Height</span>
+                <span class="spec-val" id="type-lh">1.5</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-label">Letter Spacing</span>
+                <span class="spec-val" id="type-ls">0px</span>
+              </div>
+            </div>
+
+            <div class="type-color-bar" id="type-color-bar" title="Click to load color into Active Color">
+              <span class="mini-swatch" id="type-swatch"></span>
+              <span class="mono-val" id="type-color-hex">#000000</span>
+              <span class="mono-muted" id="type-color-rgb">rgb(0, 0, 0)</span>
+              <button class="icon-btn" id="btn-copy-type-color" type="button">Copy</button>
+            </div>
+
+            <div class="type-actions">
+              <button class="btn-secondary" id="btn-copy-type-css" type="button">Copy CSS</button>
+              <button class="btn-secondary" id="btn-download-type" type="button">Download</button>
+              <button class="btn-accent" id="btn-save-type" type="button">Save Type</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SPACING & BOX MODEL BLOCK -->
+        <div class="card" id="spacing-card">
+          <div class="card-top-label">
+            <span class="section-label">Spacing &amp; Box Model</span>
+            <span class="tag-pill hidden" id="spacing-tag">DIV</span>
+          </div>
+
+          <div class="type-empty" id="spacing-empty">
+            <p class="empty-desc">Click <strong>Spacing</strong> and click any element on the page to measure its margin, padding, size, and nearby gaps.</p>
+          </div>
+
+          <div class="type-details hidden" id="spacing-details">
+            <div class="dim-row">
+              <div class="dim-card">
+                <span class="spec-label">Width</span>
+                <span class="dim-val" id="sp-width">0px</span>
+              </div>
+              <div class="dim-card">
+                <span class="spec-label">Height</span>
+                <span class="dim-val" id="sp-height">0px</span>
+              </div>
+            </div>
+
+            <div class="box-diagram">
+              <div class="box-top-bar">
+                <span class="box-label">Margin</span>
+                <span class="box-edge" id="sp-mt">0</span>
+                <span class="box-label" aria-hidden="true" style="opacity:0">M</span>
+              </div>
+              <div class="box-row">
+                <span class="box-edge" id="sp-ml">0</span>
+                <div class="box-padding">
+                  <div class="box-top-bar">
+                    <span class="box-label">Padding</span>
+                    <span class="box-edge" id="sp-pt">0</span>
+                    <span class="box-label" aria-hidden="true" style="opacity:0">P</span>
+                  </div>
+                  <div class="box-row">
+                    <span class="box-edge" id="sp-pl">0</span>
+                    <div class="box-core" id="sp-size">0 × 0</div>
+                    <span class="box-edge" id="sp-pr">0</span>
+                  </div>
+                  <div class="box-edge" id="sp-pb">0</div>
+                </div>
+                <span class="box-edge" id="sp-mr">0</span>
+              </div>
+              <div class="box-edge" id="sp-mb">0</div>
+            </div>
+
+            <button class="btn-secondary" id="btn-copy-spacing-css" type="button">Copy Spacing CSS</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLOR PALETTE EXTRACTOR PANEL -->
+      <section class="panel" id="panel-extractor" role="tabpanel">
+        <button class="btn-hero" id="btn-extract-palette" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/>
+            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/>
+            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>
+            <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/>
+            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2Z"/>
+          </svg>
+          <span>Extract Website Colors</span>
+        </button>
+
+        <div class="notice-banner hidden" id="extractor-notice"></div>
+
+        <div class="extractor-summary hidden" id="extractor-summary">
+          <span class="section-label" id="extractor-stats">0 colors · 0 groups</span>
+          <span class="scale-range" id="extractor-domain"></span>
+        </div>
+
+        <div class="extractor-groups" id="extractor-groups">
+          <div class="card">
+            <div class="type-empty">
+              <p class="empty-desc">Click <strong>Extract Website Colors</strong> to automatically detect all colors on the active webpage, group similar shades, and save the complete palette.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="export-bar">
+          <button class="btn-secondary" id="btn-copy-extracted-css" type="button">Copy Palette CSS</button>
+          <button class="btn-accent" id="btn-save-extracted-palette" type="button">Save Palette</button>
+        </div>
+      </section>
+
+      <!-- DESIGN SYSTEM EXTRACTOR PANEL -->
+      <section class="panel" id="panel-system" role="tabpanel">
+        <button class="btn-hero" id="btn-extract-system" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+          <span>Generate Design System</span>
+        </button>
+
+        <div class="notice-banner hidden" id="system-notice"></div>
+
+        <div class="extractor-summary hidden" id="system-summary">
+          <span class="section-label" id="system-stats">Design System Ready</span>
+          <span class="scale-range" id="system-domain"></span>
+        </div>
+
+        <div class="system-sections" id="system-sections">
+          <div class="card">
+            <div class="type-empty">
+              <p class="empty-desc">Click <strong>Generate Design System</strong> to extract a complete system from the live webpage: colors, typography scale, spacing tokens, border radii, and shadows.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="export-bar">
+          <button class="btn-secondary" id="btn-copy-system-css" type="button">Copy System CSS</button>
+          <button class="btn-accent" id="btn-export-system-json" type="button">Export JSON</button>
+        </div>
+      </section>
+
+      <!-- TAILWIND TINTS & SHADES PANEL -->
+      <section class="panel" id="panel-palette" role="tabpanel">
+        <div class="card">
+          <div class="card-top-label">
+            <span class="section-label">Tailwind Scale Generator (5 Tints · 5 Shades)</span>
+            <button class="link-action" id="btn-use-active-color" type="button">Use Active</button>
+          </div>
+
+          <div class="palette-input-row">
+            <input type="color" id="scale-color-picker" class="native-color-input" value="#ABDF75" aria-label="Pick base color">
+            <input type="text" id="scale-hex-input" class="input-token-name mono-input" value="#ABDF75" maxlength="7" placeholder="#ABDF75" aria-label="Base HEX color">
+            <input type="text" id="scale-name-input" class="input-token-name" value="brand" maxlength="24" placeholder="Token name" aria-label="Scale token name">
+          </div>
+        </div>
+
+        <div class="scale-container">
+          <div class="scale-group">
+            <div class="scale-group-header">
+              <span class="section-label">5 Tints</span>
+              <span class="scale-range">50 — 400</span>
+            </div>
+            <div class="scale-grid" id="scale-tints"></div>
+          </div>
+
+          <div class="scale-group">
+            <div class="scale-group-header">
+              <span class="section-label">Base</span>
+              <span class="scale-range">500</span>
+            </div>
+            <div id="scale-base"></div>
+          </div>
+
+          <div class="scale-group">
+            <div class="scale-group-header">
+              <span class="section-label">5 Shades</span>
+              <span class="scale-range">600 — 950</span>
+            </div>
+            <div class="scale-grid" id="scale-shades"></div>
+          </div>
+        </div>
+
+        <div class="export-bar">
+          <button class="btn-secondary" id="btn-copy-scale-css" type="button">Copy Tailwind CSS</button>
+          <button class="btn-accent" id="btn-save-scale" type="button">Save Scale</button>
+        </div>
+      </section>
+
+      <!-- DESIGN LIBRARY PANEL -->
+      <section class="panel" id="panel-library" role="tabpanel">
+        <div class="library-controls">
+          <input type="search" class="search-input" id="library-search" placeholder="Search colors, fonts, or domains...">
+          <div class="filter-pills">
+            <button class="filter-pill active" data-filter="all" type="button">All</button>
+            <button class="filter-pill" data-filter="colors" type="button">Colors</button>
+            <button class="filter-pill" data-filter="typography" type="button">Type</button>
+          </div>
+        </div>
+
+        <div class="library-list" id="library-list"></div>
+
+        <div class="export-bar">
+          <button class="btn-secondary" id="btn-export-css" type="button">Export CSS Vars</button>
+          <button class="btn-accent" id="btn-export-json" type="button">Export JSON</button>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
