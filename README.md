@@ -50,3 +50,8 @@ Inspect colors, typography, spacing, full palettes, and design systems directly 
 ## Privacy & Architecture
 - **Manifest V3** Chrome extension (`activeTab`, `scripting`, `storage`, `tabs`).
 - **100% Local**: All inspection, extraction, and storage (`chrome.storage.local`) happen locally in your browser with zero external requests, accounts, or tracking.
+
+---
+
+## Author
+Created by **Asad Ali Bahadar** — [Instagram (@asadalibahadar)](https://instagram.com/asadalibahadar)

@@ -1286,3 +1286,30 @@ html, body {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
+
+/* Credit Footer */
+.credit-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 10.5px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.credit-footer strong {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.credit-footer a {
+  color: var(--accent-fg);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.credit-footer a:hover {
+  text-decoration: underline;
+}
