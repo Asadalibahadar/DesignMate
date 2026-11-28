@@ -54,4 +54,4 @@ Inspect colors, typography, spacing, full palettes, and design systems directly 
 ---
 
 ## Author
-Created by **Asad Ali Bahadar** — [Instagram (@asadalibahadar)](https://instagram.com/asadalibahadar)
+Build by [**Asad Ali Bahadar**](https://instagram.com/asadalibahadar)

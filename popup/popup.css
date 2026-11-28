@@ -1291,7 +1291,7 @@ html, body {
 .credit-footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   padding-top: 6px;
   border-top: 1px solid var(--border-subtle);
   font-size: 10.5px;
